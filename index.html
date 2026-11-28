@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060a14">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Until Done">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="A focused study planner with prayer times, mission tracking, and offline support">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
-<meta name="msapplication-TileColor" content="#060a14">
-<meta name="msapplication-TileImage" content="./icons/icon-144.png">
+<meta name="apple-mobile-web-app-title" content="Until Done">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Until Done">
+<meta name="description" content="Study planner where every lecture is a mission. The mission ends when you finish it, not when a timer does.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Until Done</title>
 <style>
 :root{--bg:#060a14;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--tx:#eef2ff;--mut:#8b97b8;--blue:#3d7bff;--blue2:#7aa6ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -82,126 +80,9 @@ input[type=checkbox]{width:auto;margin:0;accent-color:var(--blue);transform:scal
 .cf{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(600deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* PWA Install prompt styles */
-.pwa-install-banner {
-  position: fixed;
-  bottom: 80px;
-  left: 16px;
-  right: 16px;
-  z-index: 1000;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px;
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  animation: slideUp 0.3s ease-out;
-  display: none;
-}
-.pwa-install-banner.show { display: block; }
-@keyframes slideUp {
-  from { transform: translateY(100px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-.pwa-install-banner .banner-content {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.pwa-install-banner .banner-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #5b94ff, var(--blue));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.pwa-install-banner .banner-icon svg {
-  width: 24px;
-  height: 24px;
-  stroke: white;
-  fill: none;
-  stroke-width: 2;
-}
-.pwa-install-banner .banner-text { flex: 1; }
-.pwa-install-banner .banner-title {
-  font-weight: 600;
-  font-size: 15px;
-  margin-bottom: 2px;
-}
-.pwa-install-banner .banner-desc {
-  font-size: 13px;
-  color: var(--mut);
-}
-.pwa-install-banner .banner-actions {
-  display: flex;
-  gap: 8px;
-}
-.pwa-install-banner .btn-small {
-  padding: 8px 16px;
-  border-radius: 10px;
-  font: 600 13px inherit;
-  font-family: inherit;
-  border: 0;
-  cursor: pointer;
-}
-.pwa-install-banner .btn-primary {
-  background: linear-gradient(180deg, #5b94ff, var(--blue));
-  color: white;
-}
-.pwa-install-banner .btn-secondary {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  color: var(--tx);
-}
-
-/* Offline indicator */
-.offline-indicator {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2000;
-  background: #7a1f2b;
-  color: white;
-  text-align: center;
-  padding: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  transform: translateY(-100%);
-  transition: transform 0.3s ease;
-}
-.offline-indicator.show {
-  transform: translateY(0);
-}
 </style>
 </head>
 <body>
-<!-- PWA Install Banner -->
-<div id="pwa-install-banner" class="pwa-install-banner" role="dialog" aria-label="Install app">
-  <div class="banner-content">
-    <div class="banner-icon">
-      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-    </div>
-    <div class="banner-text">
-      <div class="banner-title">تثبيت Until Done</div>
-      <div class="banner-desc">أضف التطبيق للشاشة الرئيسية للوصول السريع والعمل بدون إنترنت</div>
-    </div>
-    <div class="banner-actions">
-      <button class="btn-small btn-secondary" id="pwa-dismiss">لاحقاً</button>
-      <button class="btn-small btn-primary" id="pwa-install">تثبيت</button>
-    </div>
-  </div>
-</div>
-
-<!-- Offline Indicator -->
-<div id="offline-indicator" class="offline-indicator" aria-live="polite">
-  <span id="offline-text">أنت غير متصل بالإنترنت</span>
-</div>
-
 <main id="app"></main>
 <nav id="bar">
 <button data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Today</button>
@@ -213,7 +94,6 @@ input[type=checkbox]{width:auto;margin:0;accent-color:var(--blue);transform:scal
 </nav>
 <div id="pray" class="ov" hidden></div>
 <div id="done" class="ov" hidden></div>
-
 <script>
 const $=s=>document.querySelector(s),DK='ud1';
 let S;try{S=JSON.parse(localStorage.getItem(DK))}catch(e){}
@@ -242,7 +122,7 @@ function nextPrayer(){const now=Date.now(),t=ptoday();for(const n of PN)if(t[n]>
 const tm=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 const rel=ms=>{const m=Math.max(0,Math.round(ms/6e4));return(m>=60?Math.floor(m/60)+'h ':'')+m%60+'m'};
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const ring=p=>`<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${(327*Math.min(1,p)).toFixed(1)} 327" transform="rotate(-90 60 60)"/></svg>`;
 const find=id=>{for(const s of S.subs){const l=s.l.find(x=>x.id==id);if(l)return{l,s}}};
@@ -284,9 +164,9 @@ function kinds(s){const o=[];['mid','final'].forEach(k=>{const a=s.l.filter(x=>k
 function vToday(){
  const t=ds(new Date()),ids=dayIds(t).filter(find),dn=ids.filter(i=>find(i).l.d).length,left=ids.filter(i=>!find(i).l.d);
  const dls=S.plans.filter(p=>p.dl&&p.dl>=t).map(p=>p.dl).sort(),dl=dls.length?Math.ceil((new Date(dls[0]+'T00:00:00')-new Date(t+'T00:00:00'))/864e5):null,pt=ptoday(),nx=nextPrayer();
- return`<h1>Today</h1><p class="mut" style="margin:0">${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</p>
+ return`<h1>Today</h1><p class="mut" style="margin:0">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p>
  <div class="card"><div class="rw">${ring(ids.length?dn/ids.length:0)}<div class="mid"><b>${dn}/${ids.length}</b><span class="mut sm">today</span></div></div>
- <b>Today's Mission</b>${left.length?left.slice(0,4).map(i=>`<div class="row"><span>${esc(find(i).l.t)}</span><span class="mut sm">${esc(find(i).s.n)}, ${KL[kd(find(i).l)]}</span></div>`).join('')+`<button class="btn" data-act="start" data-id="${left[0]}">Start Mission</button>`
+ <b>Today’s Mission</b>${left.length?left.slice(0,4).map(i=>`<div class="row"><span>${esc(find(i).l.t)}</span><span class="mut sm">${esc(find(i).s.n)}, ${KL[kd(find(i).l)]}</span></div>`).join('')+`<button class="btn" data-act="start" data-id="${left[0]}">Start Mission</button>`
  :ids.length?`<p class="mut">Mission Accomplished. Everything planned for today is done.</p>`:`<p class="mut">No mission planned yet. Add lectures in Subjects, then plan your days.</p><button class="btn ghost" data-tab="planner">Open Planner</button>`}</div>
  <div class="grid"><div class="card"><b>${pend()}</b><span class="mut sm">lectures remaining</span></div><div class="card"><b>${dl==null?'–':Math.max(0,dl)}</b><span class="mut sm">days to deadline</span></div></div>
  <div class="card"><span class="mut sm">Next prayer</span><div><b class="ar" style="font-size:22px">${AR[nx.n]}</b> <span class="mut">in <span id="nx">${rel(nx.t-Date.now())}</span></span></div>
@@ -299,11 +179,12 @@ function vSubjects(){
  kinds(s).map(x=>x.h?x.h:editId==x.id?`<div class="row" style="flex-wrap:wrap"><input id="el" value="${esc(x.t)}" aria-label="Lecture title" style="margin:0;flex:1 1 100%"><select id="ek" aria-label="Section" style="margin:0;flex:1 1 100%"><option value="mid" ${kd(x)=='mid'?'selected':''}>Mid</option><option value="final" ${kd(x)=='final'?'selected':''}>Final</option></select><button class="pill" data-act="save" data-id="${x.id}">Save</button><button class="pill sec" data-act="canc">Cancel</button><button class="pill del" style="margin-left:auto" data-act="del" data-id="${x.id}">${dArm==x.id?'Tap again to delete':'Delete'}</button></div>`:`<div class="row"><label class="ck" style="display:flex;gap:12px;align-items:center;flex:1"><input type="checkbox" data-tog="${x.id}" ${x.d?'checked':''}><span class="${x.d?'dn':''}">${esc(x.t)}</span></label><button class="pill sec" data-act="edit" data-id="${x.id}">Edit</button></div>`).join('')+
  `<select id="nk" aria-label="Section"><option value="mid" ${lastK=='mid'?'selected':''}>Mid</option><option value="final" ${lastK=='final'?'selected':''}>Final</option></select><input id="nl" placeholder="Lecture title"><button class="btn" data-act="add" data-id="${s.id}">Add lecture</button><button class="btn ghost" data-act="add10" data-id="${s.id}">Add 10 lectures</button>`:'')+`</div>`}).join('')+
  `<div class="card"><input id="ns" placeholder="New subject"><button class="btn ghost" data-act="addsub">Add subject</button></div>`}
+
 function vPlan(){
  if(pb)return vBuilder();
  const t=new Date(),rows=[];
  for(let i=0;i<range;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),ids=dayIds(ds(d)).filter(find);
-  if(ids.length)rows.push(`<div class="card"><b>${d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'short'})}</b>${ids.map(id=>{const x=find(id),o=planOf(id);return`<label class="row ck"><input type="checkbox" data-tog="${id}" ${x.l.d?'checked':''}><span><span class="${x.l.d?'dn':''}">${esc(x.l.t)}</span> <small class="mut">${esc(x.s.n)}, ${KL[kd(x.l)]}${o&&S.plans.length>1?', '+esc(o.name):''}</small></span></label>`}).join('')}</div>`)}
+  if(ids.length)rows.push(`<div class="card"><b>${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</b>${ids.map(id=>{const x=find(id),o=planOf(id);return`<label class="row ck"><input type="checkbox" data-tog="${id}" ${x.l.d?'checked':''}><span><span class="${x.l.d?'dn':''}">${esc(x.l.t)}</span> <small class="mut">${esc(x.s.n)}, ${KL[kd(x.l)]}${o&&S.plans.length>1?', '+esc(o.name):''}</small></span></label>`}).join('')}</div>`)}
  const pl=S.plans.map(p=>{const n=p.ids.filter(find).length,dn=p.ids.filter(i=>{const f=find(i);return f&&f.l.d}).length;return`<div class="card"><div class="row" style="border:0;padding:0"><b>${esc(p.name)}</b><span class="mut sm">until ${p.dl}</span></div><div class="prog"><i style="width:${n?dn/n*100:0}%"></i></div><p class="mut sm" style="margin:8px 0 0">${dn}/${n} done</p><button class="btn ghost" data-act="presched" data-id="${p.id}">Smart Reschedule</button><button class="btn ghost" data-act="pdel" data-id="${p.id}">${pdArm==p.id?'Tap again to delete plan':'Delete plan'}</button></div>`}).join('');
  return`<h1>Planner</h1><button class="btn" data-act="plan">Plan my days</button>${msg?`<p class="mut sm">${msg}</p>`:''}${pl}
  <div class="seg">${[[1,'Daily'],[7,'Weekly'],[30,'Monthly']].map(([v,l])=>`<button class="${range==v?'on':''}" data-act="range" data-v="${v}">${l}</button>`).join('')}</div>`+(rows.join('')||'<div class="card mut">No plan yet. Tap Plan my days and choose your lectures.</div>')}
@@ -315,10 +196,10 @@ function vFocus(){
 
 function vAna(){
  const tot=S.ses.reduce((a,x)=>a+x.sec,0),n=S.ses.length,lg=Math.max(0,...S.ses.map(x=>x.sec)),dn=S.subs.reduce((a,s)=>a+s.l.filter(x=>x.d).length,0);
- const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=ds(d);return{l:d.toLocaleDateString('ar-EG',{weekday:'short'}),v:S.ses.filter(x=>ds(new Date(x.ts))==k).reduce((a,x)=>a+x.sec,0)}}),mx=Math.max(1,...days.map(d=>d.v)),wk=days.reduce((a,d)=>a+d.v,0);
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=ds(d);return{l:d.toLocaleDateString('en-GB',{weekday:'short'}),v:S.ses.filter(x=>ds(new Date(x.ts))==k).reduce((a,x)=>a+x.sec,0)}}),mx=Math.max(1,...days.map(d=>d.v)),wk=days.reduce((a,d)=>a+d.v,0);
  let st=0;const set=new Set(S.ses.map(x=>ds(new Date(x.ts))));for(let d=new Date();;d.setDate(d.getDate()-1)){if(set.has(ds(d)))st++;else if(st||ds(d)!=ds(new Date()))break}
  const ps=S.subs.filter(s=>s.l.length).map(s=>({n:s.n,p:s.l.filter(x=>x.d).length/s.l.length})).sort((a,b)=>b.p-a.p);
- const ins=ps.length>1?`Strongest: ${esc(ps[0].n)} (${Math.round(ps[0].p*100)}%). Needs review: ${esc(ps[ps.length-1].n)} (${Math.round(ps[ps.length-1].p*100)}%). Put it early in next week's plan.`:'Finish a few missions to see insights.';
+ const ins=ps.length>1?`Strongest: ${esc(ps[0].n)} (${Math.round(ps[0].p*100)}%). Needs review: ${esc(ps[ps.length-1].n)} (${Math.round(ps[ps.length-1].p*100)}%). Put it early in next week’s plan.`:'Finish a few missions to see insights.';
  const B=[['First mission',n>=1],['10 missions',n>=10],['7 day streak',st>=7],['100 XP',S.xp>=100]];
  return`<h1>Analytics</h1><div class="grid" style="margin-top:14px"><div class="card"><b>${(tot/3600).toFixed(1)}h</b><span class="mut sm">study time</span></div><div class="card"><b>${dn}</b><span class="mut sm">lectures done</span></div><div class="card"><b>${Math.round(lg/60)}m</b><span class="mut sm">longest session</span></div><div class="card"><b>${n?Math.round(tot/n/60):0}m</b><span class="mut sm">average session</span></div></div>
  <div class="card"><b>This week, ${(wk/3600).toFixed(1)}h</b><div class="bars" style="margin-top:12px">${days.map(d=>`<div><i style="height:${Math.max(3,d.v/mx*100)}%"></i><span>${d.l}</span></div>`).join('')}</div></div>
@@ -344,7 +225,11 @@ function showPray(n,t,dur,key){
  if(P)return;P={n,t,dur,key};const o=$('#pray');o.hidden=false;
  o.innerHTML=`<div><svg viewBox="0 0 24 24" width="72"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z" fill="#7aa6ff"/></svg><h1 class="ar" dir="rtl">روح صلي</h1><p class="ar" dir="rtl">حان الآن موعد أذان ${AR[n]}</p><button class="btn ar" id="pb" data-act="dismiss" disabled></button></div>`;
  try{navigator.vibrate([400,200,400])}catch(e){}
- try{if(window.Notification&&Notification.permission==='granted')new Notification('روح صلي',{body:'حان الآن موعد أذان '+AR[n]})}catch(e){}}
+ notify('روح صلي',{body:'حان الآن موعد أذان '+AR[n],icon:'icons/icon-192.png',badge:'icons/favicon-32.png',tag:'adhan',lang:'ar',dir:'rtl'})}
+function notify(t,o){
+ try{if(!window.Notification||Notification.permission!=='granted')return;
+  const f=()=>{try{new Notification(t,o)}catch(e){}};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,o):f()).catch(f);else f()}catch(e){}}
 function showDone(f,sec){
  const o=$('#done');o.hidden=false;
  o.innerHTML=Array.from({length:36},()=>`<i class="cf" style="left:${Math.random()*100}%;background:hsl(${210+Math.random()*40},90%,${60+Math.random()*20}%);animation-delay:${Math.random()*.8}s"></i>`).join('')+
@@ -358,17 +243,6 @@ function tick(){
  if(S.cfg.lock&&!P)for(const n of PN){const k=ds(new Date())+n,dur=S.cfg.min*6e4;if(now>=pt[n]&&now<pt[n]+dur&&!S.dis[k]){showPray(n,pt[n],dur,k);break}}
  if(P){const rem=P.t+P.dur-now,b=$('#pb');if(b){b.disabled=rem>0;b.textContent=rem>0?'صليت (بعد '+mmss(rem)+')':'صليت'}}
  const nx=$('#nx');if(nx)nx.textContent=rel(nextPrayer().t-now)}
-
- // Update online/offline indicator
- const offlineIndicator = $('#offline-indicator');
- const offlineText = $('#offline-text');
- if (!navigator.onLine) {
-   offlineIndicator.classList.add('show');
-   offlineText.textContent = 'أنت غير متصل بالإنترنت - يعمل التطبيق بدون إنترنت';
- } else {
-   offlineIndicator.classList.remove('show');
- }
-}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act],[data-tab]');if(!b)return;const d=b.dataset;
@@ -398,7 +272,6 @@ document.addEventListener('click',e=>{
  else if(a=='reset'){if(!armed){armed=true;render();return}try{localStorage.removeItem(DK)}catch(e){}location.reload();return}
  else return;
  if(a!='reset')armed=false;if(a!='del')dArm=null;if(a!='pdel')pdArm=null;save();render()});
-
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id=='pn'){pb.name=t.value;return}
  else if(t.id=='pdl'){pb.dl=t.value;return}
@@ -412,122 +285,13 @@ document.addEventListener('change',e=>{const t=e.target;
  else if(t.dataset.tog){const f=find(t.dataset.tog);if(f)f.l.d=t.checked?Date.now():0}
  else return;
  save();render()});
-
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='el'){const b=$('[data-act=save]');if(b)b.click()}});
 document.addEventListener('visibilitychange',tick);
-
-// Online/offline detection
-window.addEventListener('online', tick);
-window.addEventListener('offline', tick);
-
 S.plans.forEach(p=>{if(p.dl&&missed(p))replan(p)});
 render();setInterval(tick,1000);tick();
-
-// ===== PWA Functionality =====
-
-// Service Worker Registration
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
-      .then(registration => {
-        console.log('[PWA] Service Worker registered:', registration.scope);
-
-        // Check for updates
-        registration.addEventListener('updatefound', () => {
-          const newWorker = registration.installing;
-          newWorker.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              // New version available - could show update prompt
-              console.log('[PWA] New version available');
-            }
-          });
-        });
-      })
-      .catch(error => {
-        console.log('[PWA] Service Worker registration failed:', error);
-      });
-  });
-}
-
-// PWA Install Prompt
-let deferredPrompt = null;
-const installBanner = $('#pwa-install-banner');
-const installBtn = $('#pwa-install');
-const dismissBtn = $('#pwa-dismiss');
-
-// Check if already installed
-const isInstalled = () => {
-  return window.matchMedia('(display-mode: standalone)').match() ||
-         window.navigator.standalone === true;
-};
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  // Prevent the mini-infobar from appearing on mobile
-  e.preventDefault();
-  deferredPrompt = e;
-
-  // Show install banner if not installed and not dismissed recently
-  if (!isInstalled() && !localStorage.getItem('pwa-install-dismissed')) {
-    setTimeout(() => {
-      installBanner.classList.add('show');
-    }, 3000); // Show after 3 seconds
-  }
-});
-
-installBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-
-  installBanner.classList.remove('show');
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  console.log('[PWA] Install prompt outcome:', outcome);
-  deferredPrompt = null;
-});
-
-dismissBtn.addEventListener('click', () => {
-  installBanner.classList.remove('show');
-  localStorage.setItem('pwa-install-dismissed', Date.now().toString());
-});
-
-// Hide banner if already installed
-if (isInstalled()) {
-  installBanner.style.display = 'none';
-}
-
-// Handle app installed event
-window.addEventListener('appinstalled', () => {
-  console.log('[PWA] App installed');
-  installBanner.classList.remove('show');
-  localStorage.setItem('pwa-installed', 'true');
-});
-
-// Clear dismiss flag after 7 days
-const dismissTime = localStorage.getItem('pwa-install-dismissed');
-if (dismissTime && Date.now() - parseInt(dismissTime) > 7 * 24 * 60 * 60 * 1000) {
-  localStorage.removeItem('pwa-install-dismissed');
-}
-
-// Handle URL parameters for shortcuts
-const urlParams = new URLSearchParams(window.location.search);
-const tabParam = urlParams.get('tab');
-if (tabParam && ['today', 'planner', 'subjects', 'focus', 'analytics', 'settings'].includes(tabParam)) {
-  tab = tabParam;
-}
-
-// Listen for shortcuts activation
-if ('launchQueue' in window) {
-  window.launchQueue.setConsumer((launchParams) => {
-    if (launchParams.targetURL) {
-      const url = new URL(launchParams.targetURL);
-      const shortcutTab = url.searchParams.get('tab');
-      if (shortcutTab) {
-        tab = shortcutTab;
-        render();
-      }
-    }
-  });
-}
-
+/*PWA*/
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 </script>
 </body>
 </html>
